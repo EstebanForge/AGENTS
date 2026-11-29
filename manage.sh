@@ -263,21 +263,20 @@ reconcile_orphan() {
     fi
 }
 
-# Regenerate the ever-managed seed files from git history + the current tree.
-# Run after pulling on any machine; seeds are the fallback for machines whose
-# clone cannot provide full history (shallow clones). Commit the result.
+# Regenerate the ever-managed seed files from the current tree plus the prior
+# seed, so names dropped from the seed by hand stay dropped. Commit the result.
 cmd_regen_seeds() {
-    local kind count
+    local kind count seed
     for kind in skills prompts; do
+        seed="${SCRIPT_DIR}/.${kind}-managed-names"
         {
-            echo "# Ever-managed ${kind} names: current tree + git history."
+            echo "# Ever-managed ${kind} names: current tree + prior seed."
             echo "# Regenerate with: ${BASH_SOURCE[0]} regen-seeds (commit the result)."
             managed_entry_names "${SCRIPT_DIR}/${kind}" 2>/dev/null
-            git -C "${SCRIPT_DIR}" -c core.quotePath=false log --format= --name-only -- "${kind}/" 2>/dev/null \
-                | sed -nE "s#^${kind}/([^/]+)/.*#\1#p; s#^${kind}/([^/]+)\$#\1#p" \
-                | sed -e "/^${MANIFEST_NAME}\$/d" -e "/^${MANIFEST_LEGACY}\$/d"
-        } | sort -u > "${SCRIPT_DIR}/.${kind}-managed-names"
-        count="$(grep -cvE '^\s*#|^\s*$' "${SCRIPT_DIR}/.${kind}-managed-names")"
+            grep -vE '^\s*#|^\s*$' "${seed}" 2>/dev/null || true
+        } | sort -u > "${seed}.tmp"
+        mv "${seed}.tmp" "${seed}"
+        count="$(grep -cvE '^\s*#|^\s*$' "${seed}")"
         log_success "Seeded .${kind}-managed-names (${count} names)"
         local -a entries=()
         mapfile -t entries < <(managed_entry_names "${SCRIPT_DIR}/${kind}")
