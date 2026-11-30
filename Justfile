@@ -12,7 +12,7 @@ status:
 
 # Synchronize rules, prompts, and skills to all agents
 sync:
-    ./manage.sh sync
+    ./manage.sh link
 
 # Local CI verification gate
 ci: check
