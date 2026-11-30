@@ -1,6 +1,7 @@
 {
   "managed": [
     "am-checkin.md",
+    "ask-peer-mutate.md",
     "ask-peer-review.md",
     "better.md",
     "bug.md",
