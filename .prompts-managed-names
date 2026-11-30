@@ -6,7 +6,7 @@ bug.md
 bump.md
 changelog.md
 clarify.md
-# Ever-managed prompts names: current tree + git history.
+# Ever-managed prompts names: current tree + prior seed.
 fix-tests.md
 fsm-audit.md
 init.md
