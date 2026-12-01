@@ -43,7 +43,7 @@ log_error() {
 declare -A AGENTS=(
     # --- Standard & Standard-Supporting Agents ---
     ["Standard"]="${HOME}/.agents/AGENTS.md|${HOME}/.agents/skills"
-    ["Antigravity"]="${HOME}/.gemini/GEMINI.md|${HOME}/.gemini/skills"
+    ["Antigravity"]="${HOME}/.gemini/AGENTS.md|${HOME}/.gemini/skills"
     ["Codex"]="${HOME}/.codex/AGENTS.md|-"
     ["Opencode"]="${HOME}/.config/opencode/AGENTS.md|-"
 
@@ -115,7 +115,7 @@ detect_construct_agents() {
     # Add construct variants
     AGENTS["construct_Standard"]="${construct_agents_dir}/AGENTS.md|${construct_agents_dir}/skills"
     AGENTS["construct_Claude"]="${construct_home}/.claude/CLAUDE.md|${construct_home}/.claude/skills"
-    AGENTS["construct_Antigravity"]="${construct_home}/.gemini/GEMINI.md|${construct_home}/.gemini/skills"
+    AGENTS["construct_Antigravity"]="${construct_home}/.gemini/AGENTS.md|${construct_home}/.gemini/skills"
     AGENTS["construct_Qwen"]="${construct_home}/.qwen/QWEN.md|${construct_home}/.qwen/skills"
     AGENTS["construct_Opencode"]="${construct_home}/.config/opencode/AGENTS.md|-"
     AGENTS["construct_Amp"]="${construct_home}/.config/amp/AGENTS.md|${construct_home}/.config/amp/skills"
