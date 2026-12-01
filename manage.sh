@@ -141,47 +141,6 @@ find_existing_ancestor() {
     echo "$dir"
 }
 
-# Antigravity instructions ride its personal discovery manifest instead of a
-# symlink: the loader accepts absolute rule paths and re-reads the file each turn.
-ANTIGRAVITY_RULES_MANIFEST="${HOME}/.gemini/config/rules.json"
-
-ensure_antigravity_rules_manifest() {
-    local f="${ANTIGRAVITY_RULES_MANIFEST}" tmp
-    mkdir -p "$(dirname "$f")"
-    if [[ -f "$f" ]]; then
-        if ! command -v jq >/dev/null 2>&1; then
-            log_warning "Antigravity: jq missing, cannot update existing rules manifest"; return 0
-        fi
-        if jq -e --arg p "${CENTRAL_AGENTS}" 'any(.entries[]?; .path == $p)' "$f" >/dev/null 2>&1; then
-            return 0
-        fi
-        tmp="$f.tmp"
-        if jq --arg p "${CENTRAL_AGENTS}" '.entries = ((.entries // []) + [{"path": $p}] | unique_by(.path))' "$f" > "$tmp" 2>/dev/null; then
-            mv "$tmp" "$f"; log_success "Antigravity: Registered AGENTS.md in rules manifest"; return 0
-        fi
-        rm -f "$tmp"; log_warning "Antigravity: rules manifest invalid JSON, left as-is"; return 0
-    fi
-    printf '{\n  "entries": [\n    { "path": "%s" }\n  ]\n}\n' "${CENTRAL_AGENTS}" > "$f"
-    log_success "Antigravity: Wrote rules manifest (AGENTS.md registered)"
-}
-
-remove_antigravity_rules_manifest() {
-    local f="${ANTIGRAVITY_RULES_MANIFEST}" tmp
-    [[ -f "$f" ]] || return 0
-    if ! command -v jq >/dev/null 2>&1; then
-        log_warning "Antigravity: jq missing, rules manifest left as-is"; return 0
-    fi
-    tmp="$f.tmp"
-    if ! jq --arg p "${CENTRAL_AGENTS}" '.entries = ((.entries // []) | map(select(.path != $p)))' "$f" > "$tmp" 2>/dev/null; then
-        rm -f "$tmp"; log_warning "Antigravity: rules manifest not valid JSON, left as-is"; return 0
-    fi
-    if [[ "$(jq '.entries | length' "$tmp")" -eq 0 ]]; then
-        rm "$f" "$tmp"; log_info "Antigravity: Removed rules manifest (empty)"
-    else
-        mv "$tmp" "$f"; log_info "Antigravity: Removed AGENTS.md entry from rules manifest"
-    fi
-}
-
 # Backup existing path
 backup_path() {
     local path=$1
@@ -588,7 +547,6 @@ cmd_link() {
 
     for name in $(get_sorted_agents); do
         manage_agent "${name}" "${AGENTS[$name]}" "${force}"
-        [[ "${name}" == "Antigravity" ]] && ensure_antigravity_rules_manifest
         if [[ -n "${PROMPTS[$name]+isset}" ]]; then
             manage_prompts "${name}" "${PROMPTS[$name]}" "${force}"
         fi
@@ -601,7 +559,6 @@ cmd_unlink() {
     log_info "Removing central-managed entries (backups restored if present)..."
     for name in $(get_sorted_agents); do
         unmanage_agent "${name}" "${AGENTS[$name]}"
-        [[ "${name}" == "Antigravity" ]] && remove_antigravity_rules_manifest
         if [[ -n "${PROMPTS[$name]+isset}" ]]; then
             unmanage_prompts "${name}" "${PROMPTS[$name]}"
         fi
