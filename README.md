@@ -154,7 +154,7 @@ After either action, restart your shell (or `source ~/.zshrc` / `~/.bashrc`).
 | Agent | Path | Notes |
 |-------|------|-------|
 | Standard | `~/.agents/AGENTS.md` | Emerging standard path |
-| Antigravity | `~/.gemini/config/rules.json` manifest entry | Central AGENTS.md loaded by absolute path via discovery manifest; no symlink, GEMINI.md retired (rules are cumulative) |
+| Antigravity | `~/.gemini/AGENTS.md` | Native AGENTS.md support; single global rules file (rules are cumulative, no GEMINI.md) |
 | Claude | `~/.claude/CLAUDE.md` | Custom filename |
 | Qwen | `~/.qwen/QWEN.md` | Custom filename |
 | Amp | `~/.config/amp/AGENTS.md` | |

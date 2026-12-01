@@ -43,7 +43,7 @@ log_error() {
 declare -A AGENTS=(
     # --- Standard & Standard-Supporting Agents ---
     ["Standard"]="${HOME}/.agents/AGENTS.md|${HOME}/.agents/skills"
-    ["Antigravity"]="-|${HOME}/.gemini/skills"
+    ["Antigravity"]="${HOME}/.gemini/AGENTS.md|${HOME}/.gemini/skills"
     ["Codex"]="${HOME}/.codex/AGENTS.md|-"
     ["Opencode"]="${HOME}/.config/opencode/AGENTS.md|-"
 
