@@ -7,6 +7,7 @@ codebase-design
 code-review
 codex-delegate
 commit
+create-formal-verification-skill
 datastar
 deferred-debt
 design-taste-frontend
@@ -31,11 +32,13 @@ hunk-review
 impeccable
 implement
 improve-codebase-architecture
+inference-optimization
 ip-as-logo
 issue
 local-ci
 logging-best-practices
 logo-generator
+maintain-formal-verification-skill
 mascot-as-logo
 mcp-cli-ent
 mermaid-diagram-fixer
@@ -48,6 +51,7 @@ plan
 prd-to-plan
 proof-of-work
 pull-request
+read-tweet
 refactor-pass
 # Regenerate with: ./manage.sh regen-seeds (commit the result).
 request-refactor-plan
@@ -60,6 +64,7 @@ review-my-typescript
 review-pull-request
 show-me
 simplify-review
+socratic-tutor
 stately
 ste-writing
 .system

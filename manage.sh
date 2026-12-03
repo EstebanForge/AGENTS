@@ -173,10 +173,10 @@ managed_entry_names() {
     for entry in "${src}"/* "${src}"/.[!.]*; do
         [[ -e "${entry}" || -L "${entry}" ]] || continue
         name="${entry#"${src}/"}"
-        # Manifest files are repo/target bookkeeping, never sync entries; a
-        # central manifest symlinked into a target would collide with the
-        # target's own manifest at the same path.
-        [[ "${name}" == "${MANIFEST_NAME}" || "${name}" == "${MANIFEST_LEGACY}" ]] && continue
+        # Bookkeeping is never a sync entry: a central manifest symlinked into a
+        # target would collide with the target's own manifest, and AGENTS.md is
+        # agent-facing instructions for editing the central tree, not a skill.
+        [[ "${name}" == "${MANIFEST_NAME}" || "${name}" == "${MANIFEST_LEGACY}" || "${name}" == "AGENTS.md" ]] && continue
         printf '%s\n' "${name}"
     done
 }
