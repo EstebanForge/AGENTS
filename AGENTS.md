@@ -99,7 +99,7 @@ tool_protocol:
   - "Byte-cap verbose output (2>&1 | head -c 4000 || true)"
   - "Own subagents for broad tasks where only result matters (exploration, research, big-output summary, refactor survey)"
   - "Browser: native agent_browser; CLI `agent-browser` (first run `agent-browser skills get core`; self-signed `--ignore-https-errors`)"
-  - "Agent-session search: `cass` (linuxbrew; pi_agent, claude, codex, antigravity, opencode). ALWAYS --robot/--json; bare `cass` opens TUI. Quick: `cass search \"q\" --agent pi_agent --days N --robot --no-maintenance --fields minimal`. Handbook: `cass robot-docs guide`. New sessions: `cass index`"
+  - "Agents-session search: `cass` (pi_agent, claude, codex, antigravity). ALWAYS --robot/--json; bare `cass` opens TUI. Quick: `cass search \"q\" --agent pi_agent --days N --robot --no-maintenance --fields minimal`. Handbook: `cass robot-docs guide`. New sessions: `cass index`"
 codegraph_protocol:
   priority: "codegraph > fd/rg/sg when .codegraph/ exists; no grep re-scan"
   primary: "codegraph_explore (CLI `codegraph explore '<query>'`): source, call path, blast radius. Treat as read"
