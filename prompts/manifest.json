@@ -1,7 +1,6 @@
 {
   "managed": [
     "am-checkin.md",
-    "ask-peer-mutate.md",
     "ask-peer-review.md",
     "better.md",
     "bug.md",
@@ -12,6 +11,7 @@
     "fsm-audit.md",
     "init.md",
     "mannered-prose.md",
+    "mutation-audit.md",
     "pm-checkout.md",
     "review.md",
     "synthesize-skill.md"

@@ -1,5 +1,7 @@
 am-checkin.md
+ask-mutate-proof.md
 ask-peer.md
+ask-peer-mutate.md
 ask-peer-review.md
 better.md
 bug.md
@@ -11,6 +13,7 @@ fix-tests.md
 fsm-audit.md
 init.md
 mannered-prose.md
+mutation-audit.md
 peer-review.md
 pm-checkout.md
 # Regenerate with: ./manage.sh regen-seeds (commit the result).
