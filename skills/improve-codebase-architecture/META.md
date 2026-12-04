@@ -3,16 +3,20 @@
 source: https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture
 upstream-category: engineering
 sync-status: adapted (skill invocations use /-phrasing)
-last-synced: 2026-11-24
-upstream-commit: abeeaf9 (2026-11-19)
+last-synced: 2026-12-04
+upstream-commit: 1429e4d (2026-12-04)
 
 ## Fork notes
 
 Content-identical to upstream except skill-invocation phrasing:
 upstream says "Call the Skill tool with X" (Claude Code); local says
 "Run the `/X` skill" (pi has no Skill tool). Applied on the 2026-11-24
-merge to four lines (grilling, domain-modeling, codebase-design x2,
-the last two carried from the v1.2.0 baseline).
+merge to three lines (codebase-design intro, grilling + domain-modeling
+combined intro, codebase-design bullet).
+
+## #1539 merge (2026-12-04)
+
+Upstream moved the domain-modeling load into the grilling-loop intro, previously a side-effects clause. Local adopts the new structure with /-phrasing. Upstream agents/openai.yaml (Codex metadata, present since 2026-07) stays skipped per local convention.
 
 ## v1.2.0 merge (2026-08-05)
 
