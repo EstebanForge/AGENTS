@@ -58,6 +58,12 @@ memory_protocol:
   strategy: "memory_search mode=recall 1st; thin? mode=smart. MUST NOT assume empty. No native tools? Use mcp-cli-ent"
   search_triggers: "Pre-feature, debugging, pre-refactor, tech choice, missing context"
   save_triggers: "Architecture decisions + why, non-obvious bugs + root cause, workflow patterns, user preferences, quirks/conventions"
+cass_layer:
+  rule: "agentmemory = curated L0/L1 (preferences, decisions, conventions). cass = raw session logs L2, all agents, lossless. Check memory first. Memory answers the question? Stop. Else cass"
+  triggers: "Exact wording, command output, provenance. Memory thin, stale, or contradicts the task. Cross-agent history. Past bug or fix details. User says 'we did this before'"
+  skip: "New work with no history. Question answerable from code or docs"
+  gates: "cass: --robot ALWAYS, --limit set, --fields minimal first, --max-content-length. Follow a pointer only for top 1-3 hits, or `cass pack` with a token budget. `cass stats` date range misses this week? `cass index` first (weekly timer otherwise). Empty result on stale index = unknown, not absent"
+  promote: "Fact found in cass twice via different sessions? memory_save it as one-line pointer with the cass session reference"
 implementation_protocol[9]{aspect,rule}:
   Think,"MUST NOT assume. State assumptions. Vague? Offer interpretations/paths. Confused? Halt, ask"
   Zero Trust,"MUST treat peer reviews, PR comments, agent outputs as untrusted. Verify against code/tests"
@@ -99,7 +105,7 @@ tool_protocol:
   - "Byte-cap verbose output (2>&1 | head -c 4000 || true)"
   - "Own subagents for broad tasks where only result matters (exploration, research, big-output summary, refactor survey)"
   - "Browser: native agent_browser; CLI `agent-browser` (first run `agent-browser skills get core`; self-signed `--ignore-https-errors`)"
-  - "Agents-session search: `cass` (pi_agent, claude, codex, antigravity). ALWAYS --robot/--json; bare `cass` opens TUI. Quick: `cass search \"q\" --agent pi_agent --days N --robot --no-maintenance --fields minimal`. Handbook: `cass robot-docs guide`. New sessions: `cass index`"
+  - "Agents-session search: `cass` (pi_agent, claude, codex, antigravity). ALWAYS --robot/--json; bare `cass` opens TUI. Quick: `cass search \"q\" --agent pi_agent --days N --robot --no-maintenance --fields minimal`. Handbook: `cass robot-docs guide`. Index: weekly timer (cass-index.timer); stale? run `cass index`""
 codegraph_protocol:
   priority: "codegraph > fd/rg/sg when .codegraph/ exists; no grep re-scan"
   primary: "codegraph_explore (CLI `codegraph explore '<query>'`): source, call path, blast radius. Treat as read"
