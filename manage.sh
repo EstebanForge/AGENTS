@@ -107,7 +107,7 @@ detect_construct_agents() {
     if command -v rsync >/dev/null 2>&1; then
         rsync -a --exclude='.git/' "$SCRIPT_DIR/" "$construct_agents_dir/"
     else
-        cp -r "$SCRIPT_DIR/." "$construct_agents_dir/"
+        cp -R "$SCRIPT_DIR/." "$construct_agents_dir/"
         rm -rf "$construct_agents_dir/.git"
     fi
     log_success "Repository synced to $construct_agents_dir"
@@ -386,7 +386,7 @@ sync_dir_copy() {
     if command -v rsync >/dev/null 2>&1; then
         rsync -a "${src}/" "${target}/"
     else
-        cp -r "${src}/." "${target}/"
+        cp -R "${src}/." "${target}/"
     fi
 
     write_manifest "${target}" "${!new_set[@]}"
