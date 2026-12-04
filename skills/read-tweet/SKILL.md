@@ -1,6 +1,6 @@
 ---
 name: read-tweet
-description: Read tweets from x.com/twitter.com without login. Use for any tweet URL task: fetch one tweet, read a thread with parent context, or get tweet stats. Rewrite the status URL to api.fxtwitter.com (single tweet) or cdn.syndication.twimg.com (tweet plus parent).
+description: "Read tweets from x.com/twitter.com without login. Use for any tweet URL task: fetch one tweet, read a thread with parent context, or get tweet stats. Rewrite the status URL to api.fxtwitter.com (single tweet) or cdn.syndication.twimg.com (tweet plus parent)."
 ---
 
 # Read a tweet
