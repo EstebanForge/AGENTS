@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: form error handling</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  .error-text { color: #a00; }
+</style>
+</head>
+<body>
+<h1>Form fixture</h1>
+<form id="good-form" name="good" novalidate>
+  <label for="g-name">Full name</label>
+  <input id="g-name" name="fullname" type="text" required aria-describedby="g-name-hint">
+  <p id="g-name-hint">As it should appear on the roster.</p>
+  <p id="g-name-error" class="error-text" hidden></p>
+  <label for="g-email">Email</label>
+  <input id="g-email" name="email" type="email" required>
+  <p id="g-email-error" class="error-text" hidden></p>
+  <button type="submit">Join</button>
+</form>
+<div role="status" aria-live="polite" id="good-status"></div>
+<form id="broken-form" name="broken" novalidate>
+  <label for="b-email">Email</label>
+  <input id="b-email" name="email" type="email">
+  <button type="submit">Register</button>
+</form>
+<script>
+  document.getElementById('good-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = [];
+    ['g-name', 'g-email'].forEach(function (id) {
+      var input = document.getElementById(id);
+      var err = document.getElementById(id + '-error');
+      if (!input.value.trim()) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', id + '-hint ' + id + '-error');
+        err.textContent = 'Error: enter a value for ' + input.name + '.';
+        err.hidden = false;
+        bad.push(input);
+      } else {
+        input.removeAttribute('aria-invalid');
+        err.hidden = true;
+      }
+    });
+    var status = document.getElementById('good-status');
+    if (bad.length) {
+      status.textContent = bad.length + ' errors found. Review the marked fields.';
+      bad[0].focus();
+    } else {
+      status.textContent = 'Form looks complete.';
+    }
+  });
+  document.getElementById('broken-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+  });
+</script>
+</body>
+</html>

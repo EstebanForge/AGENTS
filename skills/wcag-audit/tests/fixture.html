@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Fixture: planted a11y defects</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: sans-serif; margin: 0; }
+  a:focus, button:focus, input:focus { outline: none; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; height: 90px; background: #fff; border-bottom: 1px solid #ccc; z-index: 10; }
+  .under-topbar { position: absolute; top: 30px; left: 10px; color: #06c; }
+  .low { color: #8a8a8a; background: #fff; }
+  .modern { color: oklch(0.55 0.12 30); }
+  .onphoto { background-image: linear-gradient(#345, #123); color: #aab; padding: 8px; }
+  .tiny { width: 16px; height: 16px; font-size: 8px; padding: 0; margin: 0; display: inline-block; }
+  .fauxbutton { cursor: pointer; display: inline-block; padding: 4px; }
+  .wide { width: 400px; height: 30px; background: #eee; }
+  .clipbox { overflow: hidden; width: 180px; height: 24px; line-height: 24px; white-space: normal; }
+  .clipword { overflow: hidden; width: 180px; height: 24px; line-height: 24px; }
+  .photobox { overflow: hidden; width: 300px; height: 40px; background: #fff; }
+</style>
+</head>
+<body>
+  <div class="topbar"><a href="https://example.org">top bar link</a></div>
+  <div style="height: 100px;"></div>
+  <a class="under-topbar" href="#main">fully hidden link</a>
+  <a href="#main">normal link</a>
+  <a href="https://example.org" tabindex="5">tabindex link</a>
+  <button class="tiny">A</button>
+  <button class="tiny">B</button>
+  <label><input type="checkbox"> native checkbox with label</label>
+  <input type="radio" name="plan" value="a"> <span>plan a</span>
+  <input type="radio" name="plan" value="b"> <span>plan b</span>
+  <input type="radio" name="plan" value="c"> <span>plan c</span>
+  <div class="fauxbutton" onclick="void 0">fake button</div>
+  <p class="low">Low contrast paragraph text at roughly 3.3 to 1.</p>
+  <p class="modern">Modern oklch color that the canvas parser must resolve.</p>
+  <p class="onphoto">Text sitting on a gradient, unknown ratio.</p>
+  <div class="clipword">Internationalization</div>
+  <div class="photobox">Short line</div>
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <input type="text" name="first">
+  <div class="wide">wide block extends past 320px viewport</div>
+  <main id="main"><h1>Fixture main</h1><p>End of page.</p></main>
+</body>
+</html>

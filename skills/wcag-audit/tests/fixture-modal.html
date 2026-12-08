@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: modal focus handling</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  dialog { border: 1px solid #333; }
+  .broken-dialog { display: none; border: 1px solid #a00; padding: 12px; }
+  .broken-dialog.open { display: block; }
+</style>
+</head>
+<body class="page template-modal">
+<h1>Modal fixture</h1>
+<a href="#end">top link</a>
+<button id="good-trigger" onclick="document.getElementById('good').showModal()">Open good modal</button>
+<button id="broken-trigger" aria-haspopup="dialog" aria-controls="broken" onclick="document.getElementById('broken').classList.add('open')">Open broken modal</button>
+<dialog id="good">
+  <h2>Good modal</h2>
+  <label for="good-name">Name</label>
+  <input id="good-name" type="text">
+  <button id="good-close" onclick="document.getElementById('good').close()">Close</button>
+</dialog>
+<div id="broken" class="broken-dialog" role="dialog" aria-modal="true" aria-label="Broken modal">
+  <p>Broken modal body</p>
+  <button id="broken-close" onclick="document.getElementById('broken').classList.remove('open')">Close</button>
+</div>
+<div id="cookie-panel" role="dialog" aria-label="Cookie preferences">
+  <p>Cookie preferences panel (non-modal)</p>
+  <button id="cookie-accept" onclick="document.getElementById('cookie-panel').remove()">Accept</button>
+</div>
+<p id="end">End of page.</p>
+</body>
+</html>
