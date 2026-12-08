@@ -22,6 +22,15 @@ Status: active
 
 ---
 
+## sitemap-arg-needs-url-scheme
+
+Observed: `--sitemap tests/sitemap-index.xml` (bare or absolute path) exits 0 with 0 pages crawled; the fetch raises BrowserError in validate_url and the sitemap loop swallows it silently.
+Rule: Pass the sitemap as a full URL (`file://$PWD/tests/sitemap-index.xml`). Failures inside `_sitemap_urls` are silent by design, so an empty page count means the arg never resolved.
+Executor: audit.py crawl-diff
+Status: active
+
+---
+
 ## touch-target-layout-shift
 
 Observed: Remediation of SC 2.5.8 (Target Size) by increasing button padding breaks tight header and table grid layouts.
