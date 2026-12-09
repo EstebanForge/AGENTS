@@ -1,6 +1,6 @@
 ---
 name: herdr-pane-browser
-description: Show a live web page in a Herdr pane beside the caller and drive it while the person clicks in the same pane. Use when the person wants to see or operate a page in their Herdr window: a local HTML file, a URL, an HTML plan, diagram, or mockup, or a browser surface both of you control.
+description: "Show a live web page in a Herdr pane beside the caller and drive it while the person clicks in the same pane. Use when the person wants to see or operate a page in their Herdr window: a local HTML file, a URL, an HTML plan, diagram, or mockup, or a browser surface both of you control."
 ---
 
 ## Scope
