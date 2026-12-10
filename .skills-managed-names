@@ -27,6 +27,7 @@ grill-me
 grill-with-docs
 handoff
 headless-ui-screenshot
+herdr-pane-browser
 humanizer
 hunk-review
 impeccable
@@ -62,6 +63,7 @@ review-my-php
 review-my-rust
 review-my-typescript
 review-pull-request
+security-audit
 show-me
 simplify-review
 socratic-tutor
