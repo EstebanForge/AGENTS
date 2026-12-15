@@ -32,7 +32,7 @@ For "explain the whole X" or any spec, overview, or system with many parts. One 
 - **Type:** mono for examples, code, captions, and numbers. Clean sans for titles and body.
 - **Title block** (bottom-right): title, source, owner, sheet "1 of 1".
 - **Content:** every panel shows a real example, never only a definition. Wrong next to right, side by side.
-- Write it as one standalone HTML file. Works in light and dark mode. Must fit a phone width by stacking panels.
+- Write it as one standalone HTML file under `./_artifacts/` (create the directory if needed, e.g. `./_artifacts/<topic>.html`) unless the user asks for another path. Works in light and dark mode. Must fit a phone width by stacking panels.
 
 Use the Excalidraw style below for flows and paths. Use the sheet style for specs and overviews. Do not mix them on one page.
 
@@ -46,7 +46,7 @@ Minimal, hand-drawn, calm. Looks like a whiteboard sketch, not a corporate slide
 - **Text:** hand-style font (`Caveat` or `Kalam` from Google Fonts), 2-4 words per label. Never a sentence in a box.
 - **Layout:** left to right or top to bottom, generous spacing, one arrow per relationship, no crossing lines. Max ~8 boxes; split the diagram if you need more.
 - **Arrows:** label only when the verb is not obvious ("sends token", "401").
-- **Output:** inline SVG for rich diagrams (see SVG mechanics below). For editable output, write an `.excalidraw` JSON file the user can open at excalidraw.com.
+- **Output:** inline SVG for rich diagrams (see SVG mechanics below). For editable output, write an `.excalidraw` JSON file under `./_artifacts/` (create the directory if needed) the user can open at excalidraw.com.
 
 Terminal fallback:
 
@@ -82,7 +82,7 @@ The page is one self-contained file. Inline the CSS; no build step; zero depende
 
 Ladder rung 4, ask-only. A faceless explainer: every scene uses invented visuals (typography, abstract graphics, diagrams, data-viz); no talking head. Landscape 1920x1080, portrait 1080x1920, or square 1080x1080.
 
-Pipeline (HyperFrames CLI, run as `npx hyperframes`; project lives in `videos/<project>/`):
+Pipeline (HyperFrames CLI, run as `npx hyperframes`; project lives in `./_artifacts/videos/<project>/`):
 
 1. Init and write `BRIEF.md` from what the user asked.
 2. Pick a frame preset; generate the design system and caption skin.

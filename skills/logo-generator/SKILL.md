@@ -88,6 +88,8 @@ Once the user selects a preferred logo direction:
 
 ### Phase 5: Delivery
 
+Save all generated SVG files, PNG exports, showcase images, and HTML showcase pages under `./_artifacts/` (create the directory if needed, e.g. `./_artifacts/logos/<brand>/`) unless the user asks for another path.
+
 Provide the user with:
 
 - Interactive HTML showcase page

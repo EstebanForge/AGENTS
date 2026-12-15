@@ -17,7 +17,7 @@ Adapt command examples to the active operating system. Treat them as argument te
 - Prefer the project's targeted test as the behavioral authority. Use an automation or device connection to drive and capture the same scenario, not to replace stronger existing assertions.
 - Discover capabilities without installing, upgrading, reconfiguring, or starting an external server, browser debugging port, emulator, simulator, SDK, or package unless the user explicitly approves it.
 - Never fabricate missing evidence or describe logs as visual proof.
-- Keep inputs and outputs under `.patchreceipt/<id>/`; use a lowercase hyphenated id.
+- Keep inputs and outputs under `./_artifacts/patchreceipt/<id>/`; use a lowercase hyphenated id.
 - Preserve source evidence unchanged. Write annotations and normalized comparisons as new files.
 - Use normal rectangular outlines around the claimed subject without obscuring behavior.
 - Refuse existing output targets, symlinks, filesystem aliases, platform reparse points, and non-regular source files. Never follow a path outside the proof workspace.
@@ -35,10 +35,10 @@ Create separate receipts when UI and API evidence prove distinct claims. Use vid
 
 ## Prepare the workspace
 
-Refuse to proceed if `.patchreceipt/<id>/output` exists. Build in a randomly named sibling staging directory, verify it, then atomically rename it to `output` without overwriting.
+Refuse to proceed if `./_artifacts/patchreceipt/<id>/output` exists. Build in a randomly named sibling staging directory, verify it, then atomically rename it to `output` without overwriting.
 
 ```text
-.patchreceipt/<id>/
+./_artifacts/patchreceipt/<id>/
 ├── recipe.json
 ├── source/
 │   ├── before.png, before.jpg, or before.mp4

@@ -5,7 +5,7 @@ argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
 
-Write a handoff document capturing the current execution state so a fresh agent can continue work. Save it into the current workspace (the directory the agent is running in) by default. If the user asks for a different folder, save there instead.
+Write a handoff document capturing the current execution state so a fresh agent can continue work. Save it into `./_artifacts/` in the current workspace (create the directory if needed, e.g. `./_artifacts/handoff-<timestamp>.md`) by default. If the user asks for a different folder, save there instead.
 
 Structure the handoff as an explicit execution state rather than a narrative prose summary. Free-form text loses exact relational dependencies:
 

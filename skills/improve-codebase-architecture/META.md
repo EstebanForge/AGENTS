@@ -10,7 +10,7 @@ upstream-commit: 1429e4d (2026-12-04)
 
 Content-identical to upstream except:
 - Skill-invocation phrasing: upstream says "Call the Skill tool with X" (Claude Code); local says "Run the `/X` skill" (pi has no Skill tool). Applied on the 2026-11-24 merge to three lines (codebase-design intro, grilling + domain-modeling combined intro, codebase-design bullet).
-- Report output path (local addition, preserve on next sync): writes `./architecture-review-<timestamp>.html` in the current working directory instead of the OS temp directory (`SKILL.md` and `HTML-REPORT.md`).
+- Report output path (local addition, preserve on next sync): writes `./_artifacts/architecture-review-<timestamp>.html` in the current working directory instead of the OS temp directory (`SKILL.md` and `HTML-REPORT.md`).
 
 ## #1539 merge (2026-12-04)
 

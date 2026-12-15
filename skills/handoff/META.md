@@ -8,8 +8,8 @@ upstream-commit: abeeaf9 (2026-11-19)
 
 ## Fork notes
 
-- **Save location: workspace by default.** We write the handoff doc into the current workspace unless the user asks elsewhere. Upstream writes to the OS temp dir (`$TMPDIR` / `/tmp`).
-  - Why: a fresh agent starts in the workspace, the file is visible in plain sight, and it survives container/restart teardowns (temp dirs don't). Tradeoff accepted: handoffs show in `git status` and could be committed by mistake — mitigated by user awareness.
+- **Save location: `./_artifacts/` in workspace by default.** We write the handoff doc into `./_artifacts/` in the current workspace unless the user asks elsewhere. Upstream writes to the OS temp dir (`$TMPDIR` / `/tmp`).
+  - Why: a fresh agent starts in the workspace, the file is visible in plain sight, it survives container/restart teardowns (temp dirs don't), and `_artifacts/` is globally gitignored so handoffs do not pollute `git status`.
 - Adopted upstream's `specs` terminology (was `PRDs`) in the don't-duplicate line.
 
 ## 2026-11-24 check (upstream abeeaf9)

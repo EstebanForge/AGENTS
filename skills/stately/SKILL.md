@@ -81,8 +81,7 @@ only when requested. Use `export_machine_image` when an explicit PNG or SVG
 artifact is requested. Rendering uses the shared editor
 presentation without launching a browser. Do not substitute Mermaid unless
 requested. For code-derived flows, follow the source-evidence workflow below.
-If MCP is unavailable and the Stately CLI is installed, write the config to a
-JSON file, run `statelyai render machine.json -o machine.svg`, and return the
+If MCP is unavailable and the Stately CLI is installed, write the config to `./_artifacts/machine.json` (create `./_artifacts/` if needed), run `statelyai render ./_artifacts/machine.json -o ./_artifacts/machine.svg`, and return the
 local SVG. Local rendering requires no sign-in or browser.
 
 ## Model a flow

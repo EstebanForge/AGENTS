@@ -150,7 +150,7 @@ When requested to resolve failures, apply the solutions in [`references/remediat
 
 ### Phase 6: Report Generation
 
-Format findings using [`references/report-template.md`](references/report-template.md).
+Format findings using [`references/report-template.md`](references/report-template.md). When saving the audit report to disk, write it under `./_artifacts/` (create the directory if needed, e.g. `./_artifacts/wcag-audit-<target>.md`) unless the user asks for another path.
 
 Prioritize issues by impact:
 - **P0 (Critical)**: Blocker preventing task completion, missing keyboard accessibility, blocked authentication, contrast failure on vital text.

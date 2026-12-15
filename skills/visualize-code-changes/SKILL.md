@@ -56,9 +56,9 @@ like paths become extra `--focus` entries; other free text is treated as scope.
 | `scope` | What to diagram. See scope forms below. |
 | `--lens TYPE` | Skip the lens prompt. One of: `control-flow`, `dependency`, `sequence`, `state`, `data-flow` (aliases: `flow`, `deps`, `seq`). |
 | `--focus PATH` | Limit the diagram to this file/dir (repeatable). Still read callers/callees one hop out for context. |
-| `--out PATH` | Write the markdown here instead of `docs/diagrams/<slug>.md`. |
+| `--out PATH` | Write the markdown here instead of `./_artifacts/diagrams/<slug>.md`. |
 | `--slug NAME` | Filename slug when `--out` is omitted (default: derive from branch/PR/files). |
-| `--render` | After validation, also write SVGs via `validate_mermaid.py --render-to <dir>` next to the markdown (or `docs/diagrams/render/`). |
+| `--render` | After validation, also write SVGs via `validate_mermaid.py --render-to <dir>` next to the markdown (or `./_artifacts/diagrams/render/`). |
 
 **Scope forms** (first positional token(s)):
 
@@ -196,7 +196,7 @@ unclear, go read it rather than guessing.
 
 ### 5. Write the three diagrams
 
-Write to `--out` if given, else `docs/diagrams/<slug>.md` where `<slug>` comes
+Write to `--out` if given, else `./_artifacts/diagrams/<slug>.md` (create the directory if needed) where `<slug>` comes
 from `--slug` or is derived from the branch/PR/files — or alongside existing docs
 if the repo keeps them elsewhere. Follow `assets/template.md` for the structure.
 
@@ -253,9 +253,9 @@ A diagram that doesn't parse renders as a red error box — worse than no diagra
 because it looks like something went wrong with the repo. Always run:
 
 ```bash
-python3 <skill-dir>/scripts/validate_mermaid.py docs/diagrams/<file>.md
+python3 <skill-dir>/scripts/validate_mermaid.py _artifacts/diagrams/<file>.md
 # with --render:
-python3 <skill-dir>/scripts/validate_mermaid.py --render-to <dir> docs/diagrams/<file>.md
+python3 <skill-dir>/scripts/validate_mermaid.py --render-to <dir> _artifacts/diagrams/<file>.md
 ```
 
 It parses every block with `mermaid-cli` when available and falls back to built-in
