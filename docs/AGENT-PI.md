@@ -4,13 +4,17 @@
 
 ## Core settings (`~/.pi/agent/settings.json`)
 
-- `defaultProvider: zai`, `defaultModel: glm-5.3-flash`
-- `defaultThinkingLevel: low`; `modelThinkingLevels` pins `zai/glm-5.3-flash` to `high`
-- `compaction.enabled: true`, `retry.enabled: true`
-- `steeringMode: all`, `followUpMode: one-at-a-time`, `theme: dark`
-- `enabledModels` (13): `minimax/MiniMax-M3`, `minimax/MiniMax-M3.1-Flash`, `zai/glm-5.3`, `zai/glm-5.3-flash`, `claude-bridge/claude-sonnet-5`, `claude-bridge/claude-sonnet-4-6`, `claude-bridge/claude-haiku-5-5`, `claude-bridge/claude-fable-5-1`, `claude-bridge/claude-opus-5-5`, `antigravity/claude-sonnet-5-5`, `antigravity/gemini-3-8-flash`, `antigravity/gemini-4-argon`, `antigravity/gemini-4-hydrogen`
+- `defaultProvider: fireworks`, `defaultModel: accounts/fireworks/models/deepseek-v4p1-flash-1214`
+- `defaultThinkingLevel: high`; `modelThinkingLevels` pins `zai/glm-5.3-flash` to `high`
+- `compaction.enabled: true` with a per-model override for `fireworks/accounts/fireworks/models/deepseek-v4p1-flash-1214` (`reserveTokens: 209715`, `keepRecentTokens: 167772`); `observational-memory.compactAfterTokensRatio: 0.68`
+- `retry.enabled: true`, `steeringMode: all`, `followUpMode: one-at-a-time`, `theme: dark`
+- `defaultTools: ["+codemode"]`, `tuiMode: regular`, `transport: auto`, `treeFilterMode: default`
+- `terminal`: `images: kitty`, `imageWidthCells: 80`, `showTerminalProgress: true`
+- `tokenSpeed`: `display: full`, `useProviderTokens: false`, `countStrategy: direct`, `endTpsBehavior: average`
+- `outputPad: 1`, `editorPaddingX: 2`
+- `enabledModels` (11): `zai/glm-5.3-flash`, `antigravity/claude-sonnet-5-5`, `zai/glm-5.4`, `antigravity/gemini-4-neon`, `claude-bridge/claude-sonnet-5-5`, `claude-bridge/claude-opus-5-5`, `claude-bridge/claude-haiku-5-5`, `minimax/MiniMax-M4`, `antigravity/gemini-helium`, `fireworks/accounts/fireworks/models/glm-5p3-flash`, `fireworks/accounts/fireworks/models/deepseek-v4p1-flash-1214`
 
-The `claude-bridge` and `antigravity` providers come from the `pi-claude-bridge` and `pi-antigravity-bridge` extensions; `minimax` and `zai` are hand-defined in `models.json` (next section).
+The `claude-bridge` and `antigravity` providers come from the `pi-claude-bridge` and `pi-antigravity-bridge` extensions; `zai` is hand-defined in `models.json` (next section); `fireworks` and `minimax` come from the built-in provider catalog.
 
 ## Custom models (`~/.pi/agent/models.json`)
 
@@ -63,11 +67,11 @@ Disabled but available: `chrome-devtools`, `playwright`, `sequential-thinking`, 
 
 ## Extensions
 
-Installed packages (all active, 37 total). Verified via `pi list`.
+Installed packages (all active, 35 total). Verified via `pi list`.
 
 ### Package sources and install commands
 
-Each package was located in this order: 1. [pi.dev/packages](https://pi.dev/packages), 2. npm registry (keywords `pi-extension`, `pi-package`), 3. GitHub. First match wins. 35 of 37 are in the pi.dev catalog. 2 are GitHub-only.
+Each package was located in this order: 1. [pi.dev/packages](https://pi.dev/packages), 2. npm registry (keywords `pi-extension`, `pi-package`), 3. GitHub. First match wins. 33 of 35 are in the pi.dev catalog. 2 are GitHub-only.
 
 | Package | Found on | Install command |
 |---|---|---|
@@ -78,14 +82,11 @@ Each package was located in this order: 1. [pi.dev/packages](https://pi.dev/pack
 | `@estebanforge/pi-agentmemory` | pi.dev/packages | `pi install npm:@estebanforge/pi-agentmemory` |
 | `@juicesharp/rpiv-ask-user-question` | pi.dev/packages | `pi install npm:@juicesharp/rpiv-ask-user-question` |
 | `pi-token-burden` | pi.dev/packages | `pi install npm:pi-token-burden` |
-| `pi-claude-bridge` | pi.dev/packages | `pi install npm:pi-claude-bridge` |
-| `@estebanforge/pi-glm-tweaks` | pi.dev/packages | `pi install npm:@estebanforge/pi-glm-tweaks`, then apply the `extensions` override shown below |
 | `@estebanforge/pi-codegraph-enhanced` | pi.dev/packages | `pi install npm:@estebanforge/pi-codegraph-enhanced` |
 | `@estebanforge/pi-ask-codex` | pi.dev/packages | `pi install npm:@estebanforge/pi-ask-codex` |
 | `@estebanforge/pi-slack-me` | pi.dev/packages | `pi install npm:@estebanforge/pi-slack-me` |
 | `@pi-kaush/pi-inline-skill-identifier` | pi.dev/packages | `pi install npm:@pi-kaush/pi-inline-skill-identifier` |
 | `@estebanforge/pi-token-cost-ledger` | pi.dev/packages | `pi install npm:@estebanforge/pi-token-cost-ledger` |
-| `pi-vision-handoff` | pi.dev/packages | `pi install npm:pi-vision-handoff` |
 | `pi-agent-browser-native` | pi.dev/packages | `pi install npm:pi-agent-browser-native` |
 | `@pi-stef/atlassian` | pi.dev/packages | `pi install npm:@pi-stef/atlassian` |
 | `@estebanforge/pi-git-me` | pi.dev/packages | `pi install npm:@estebanforge/pi-git-me` |
@@ -100,14 +101,15 @@ Each package was located in this order: 1. [pi.dev/packages](https://pi.dev/pack
 | `@estebanforge/pi-rtk-optimizer` | pi.dev/packages | `pi install npm:@estebanforge/pi-rtk-optimizer` (maintained fork of the inactive MasuRii original) |
 | `@estebanforge/pi-tool-display` | pi.dev/packages | `pi install npm:@estebanforge/pi-tool-display` (maintained fork of the inactive MasuRii original) |
 | `@estebanforge/pi-image-inline` | pi.dev/packages | `pi install npm:@estebanforge/pi-image-inline` |
-| `pi-subagent-manager` | pi.dev/packages | `pi install npm:pi-subagent-manager` |
-| `@estebanforge/pi-peer-review` | pi.dev/packages | `pi install npm:@estebanforge/pi-peer-review` |
 | `@tangentyh/pi-auto-rename` | pi.dev/packages | `pi install npm:@tangentyh/pi-auto-rename` |
 | `pi-system-prompt-trim` | pi.dev/packages | `pi install npm:pi-system-prompt-trim` |
 | `@estebanforge/pi-egm` | pi.dev/packages | `pi install npm:@estebanforge/pi-egm` |
 | `@thoth-agents/pi-todo` | pi.dev/packages | `pi install npm:@thoth-agents/pi-todo` |
 | `pi-better-render` | pi.dev/packages | `pi install npm:pi-better-render` |
 | `pi-bg-bash` | pi.dev/packages | `pi install npm:pi-bg-bash` |
+| `pi-claude-bridge` | pi.dev/packages | `pi install npm:pi-claude-bridge` |
+| `pi-claude-artifacts` | pi.dev/packages | `pi install npm:pi-claude-artifacts` |
+| `pi-quiet-tools` | pi.dev/packages | `pi install npm:pi-quiet-tools` |
 
 Notes:
 
@@ -123,14 +125,11 @@ Notes:
   "npm:@estebanforge/pi-agentmemory",
   "npm:@juicesharp/rpiv-ask-user-question",
   "npm:pi-token-burden",
-  "npm:pi-claude-bridge",
-  { "source": "npm:@estebanforge/pi-glm-tweaks", "extensions": ["+extensions/index.ts"] },
   "npm:@estebanforge/pi-codegraph-enhanced",
   "npm:@estebanforge/pi-ask-codex",
   "npm:@estebanforge/pi-slack-me",
   "npm:@pi-kaush/pi-inline-skill-identifier",
   "npm:@estebanforge/pi-token-cost-ledger",
-  "npm:pi-vision-handoff",
   "npm:pi-agent-browser-native",
   "npm:@pi-stef/atlassian",
   "npm:@estebanforge/pi-git-me",
@@ -145,17 +144,33 @@ Notes:
   "npm:@estebanforge/pi-rtk-optimizer",
   "npm:@estebanforge/pi-tool-display",
   "npm:@estebanforge/pi-image-inline",
-  "npm:pi-subagent-manager",
-  "npm:@estebanforge/pi-peer-review",
   "npm:@tangentyh/pi-auto-rename",
   "npm:pi-system-prompt-trim",
   "npm:@estebanforge/pi-egm",
   "npm:@thoth-agents/pi-todo",
   "npm:pi-better-render",
-  "npm:pi-bg-bash"
+  "npm:pi-bg-bash",
+  "npm:pi-claude-bridge",
+  "npm:pi-claude-artifacts",
+  "npm:pi-quiet-tools"
 ]
 ```
 
+### Local extensions (`~/.pi/agent/extensions/`)
+
+- `atuin.ts` — records pi bash commands in Atuin history with author `pi`
+- `pi-couch-artifacts.ts`, `pi-couch-bridge.ts` — symlinks into `~/Dev/EstebanForge/pi-couch/extensions/`
+- `pi-rtk-optimizer/config.json` — rewrite mode, output compaction (8k truncate, aggregate tests/build/lint, group search), guard when rtk is missing
+- `pi-tool-display/config.json` — tidy and hashline cards, tool overrides, hidden read/search/mcp output, opencode-style bash output
+- `_mask-model-footer.ts.ext` — disabled (`.ext` suffix)
+
+### Auxiliary config files (`~/.pi/agent/`)
+
+- `pi-git-me.json`: `confirmWrite: true`, `allowHeadlessWrite: false`, `denyShellCommit: true`
+- `ask-claude.json`: `defaultEffort: default`
+- `ask-antigravity.json`: `defaultModel: flash`, `defaultThinking: medium`
+- `pi-agentmemory.json`: `agentmemory-npx-fallback: false`
+- `pi-vision-handoff.json`: `enabled: true`, `visionModel: antigravity/gemini-3-8-flash` (leftover config; package not installed)
 > `@estebanforge/pi-token-cost-ledger` owns token-spend tracking end to end:
 > a per-day JSONL ledger plus the `/token-usage` report (real USD and
 > API-equivalent USD). It replaces the deprecated `@ctogg/pi-cost-counter`
