@@ -57,6 +57,8 @@ declare -A AGENTS=(
     ["Kilocode"]="${HOME}/.kilocode/rules/AGENTS.md|${HOME}/.kilocode/skills"
     ["Cline"]="${HOME}/Documents/Cline/Rules/AGENTS.md|${HOME}/.cline/skills"
     ["Pi"]="${HOME}/.pi/agent/AGENTS.md|-"
+    # Roam reads ~/.agents/AGENTS.md and ~/.agents/skills natively
+    ["Roam"]="-|-"
     ["Zcode"]="${HOME}/.zcode/AGENTS.md|${HOME}/.zcode/skills"
 )
 
@@ -64,6 +66,7 @@ declare -A PROMPTS=(
     ["Standard"]="${HOME}/.agents/prompts"
     ["Antigravity"]="${HOME}/.gemini/prompts"
     ["Pi"]="${HOME}/.pi/agent/prompts"
+    ["Roam"]="${HOME}/.config/pi/prompts"
 )
 
 # Path detection for extra agents (VSCode, Windsurf)
