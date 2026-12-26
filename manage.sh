@@ -57,8 +57,8 @@ declare -A AGENTS=(
     ["Kilocode"]="${HOME}/.kilocode/rules/AGENTS.md|${HOME}/.kilocode/skills"
     ["Cline"]="${HOME}/Documents/Cline/Rules/AGENTS.md|${HOME}/.cline/skills"
     ["Pi"]="${HOME}/.pi/agent/AGENTS.md|-"
-    # Roam reads ~/.agents/AGENTS.md and ~/.agents/skills natively
-    ["Roam"]="-|-"
+    # Roam reads ~/.agents/AGENTS.md natively
+    ["Roam"]="-|${HOME}/.config/pi/skills"
     ["Zcode"]="${HOME}/.zcode/AGENTS.md|${HOME}/.zcode/skills"
 )
 
